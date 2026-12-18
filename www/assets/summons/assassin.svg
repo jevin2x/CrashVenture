@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 100">
+  <defs><linearGradient id="cloak" x2="0" y2="1"><stop stop-color="#66617c"/><stop offset="1" stop-color="#29263c"/></linearGradient></defs>
+  <ellipse cx="58" cy="91" rx="34" ry="5" fill="#171522" opacity=".35"/>
+  <path d="m38 54 20-9 20 9 9 35-20-8-10 10-10-10-18 8Z" fill="url(#cloak)" stroke="#28253b" stroke-width="3"/>
+  <path d="m43 30 9-15 15-2 12 13-6 22H45Z" fill="#514c69" stroke="#29263b" stroke-width="3"/>
+  <path d="m44 34 16 7 16-7v11H44Z" fill="#d3c7ea"/>
+  <path d="M51 36h5m10 0h5" stroke="#28243a" stroke-width="3" stroke-linecap="round"/>
+  <path d="M36 56 23 78m61-22 13 22" stroke="#b8a8d7" stroke-width="4" stroke-linecap="round"/>
+  <path d="m20 81 3-17 7 12 1 15Zm76 0-3-17-7 12-1 15Z" fill="#d6deea" stroke="#6e6684" stroke-width="2"/>
+  <path d="m47 58 11 7 11-7" fill="none" stroke="#a691cf" stroke-width="3"/>
+</svg>

@@ -1,0 +1,46 @@
+{
+  "enemies": {
+    "snail": {"hp":3,"xp":6,"coins":2,"speed":36,"asset":"snail.svg","size":[44,43]},
+    "spider": {"hp":7,"xp":14,"coins":12,"speed":64,"asset":"spider.svg","size":[50,44]},
+    "crab": {"hp":4,"xp":25,"coins":40,"speed":38,"asset":"crab.svg","size":[56,42]},
+    "ghost": {"hp":10,"xp":55,"coins":72,"speed":55,"flying":true,"asset":"ghost.svg","size":[52,58]},
+    "beetle": {"hp":5,"xp":60,"coins":100,"speed":42,"asset":"beetle.svg","size":[52,42]},
+    "mushroom": {"hp":16,"xp":110,"coins":160,"speed":24,"asset":"mushroom.svg","size":[55,56]},
+    "bat": {"hp":4,"xp":120,"coins":200,"speed":48,"flying":true,"asset":"bat.svg","size":[58,44]},
+    "skeleton": {"hp":22,"xp":200,"coins":300,"speed":46,"asset":"skeleton.svg","size":[48,64]},
+    "bee": {"hp":4,"xp":220,"coins":400,"speed":52,"flying":true,"asset":"bee.svg","size":[52,43]},
+    "golem": {"hp":38,"xp":420,"coins":650,"speed":20,"asset":"golem.svg","size":[68,70]},
+    "boss": {"hp":180,"xp":1800,"coins":2500,"speed":32,"asset":"boss.svg","size":[250,230],"boss":true}
+  },
+  "worlds": [
+    {"order":0,"key":"snail","name":"Snail Meadow","enemy":"snail","boss":"Shellcrusher","bossFace":"shellcrusher.svg","pattern":"acid-floor","hp":90,"interval":5,"shots":0},
+    {"order":1,"key":"crab","name":"Crab Coast","enemy":"crab","boss":"Clawbreaker","bossFace":"clawbreaker.svg","pattern":"claw-rush","hp":115,"interval":3.2,"shots":0},
+    {"order":2,"key":"beetle","name":"Beetle Woods","enemy":"beetle","boss":"Iron Roller","bossFace":"iron-roller.svg","pattern":"roll-charge","hp":140,"interval":4,"shots":0},
+    {"order":3,"key":"bat","name":"Bat Mountains","enemy":"bat","boss":"Bat King","bossFace":"bat-king.svg","pattern":"bat-volley","hp":180,"interval":2.2,"shots":3,"flying":true},
+    {"order":4,"key":"bee","name":"Bee Meadow","enemy":"bee","boss":"Queen Stinger","bossFace":"queen-stinger.svg","pattern":"sting-dive","hp":210,"interval":2.8,"shots":0,"flying":true},
+    {"order":5,"key":"spider","name":"Webbed Hollow","enemy":"spider","boss":"Grand Weaver","bossFace":"grand-weaver.svg","pattern":"web-shot","hp":250,"interval":3,"shots":1},
+    {"order":6,"key":"ghost","name":"Moonlit Graveyard","enemy":"ghost","boss":"The Wailer","bossFace":"the-wailer.svg","pattern":"speed-dash","hp":285,"interval":3.8,"shots":0,"flying":true},
+    {"order":7,"key":"mushroom","name":"Mushroom Marsh","enemy":"mushroom","boss":"Sporeback","bossFace":"sporeback.svg","pattern":"spore-cloud","hp":330,"interval":5.5,"shots":0},
+    {"order":8,"key":"skeleton","name":"Bone Ruins","enemy":"skeleton","boss":"Bone Marshal","bossFace":"bone-marshal.svg","pattern":"bone-shot","hp":380,"interval":2.5,"shots":1},
+    {"order":9,"key":"golem","name":"Ember Crags","enemy":"golem","boss":"Cinder Titan","bossFace":"cinder-titan.svg","pattern":"ground-slam","hp":460,"interval":4.5,"shots":2}
+  ],
+  "shopItems": {
+    "guard":{"price":10,"character":"guard","market":"snail"},"scout":{"price":25,"character":"scout","market":"snail"},"medic":{"price":45,"character":"medic","market":"snail"},
+    "heavy":{"price":40,"gun":"heavy","class":"gunner","market":"snail"},"rapid":{"price":60,"gun":"rapid","class":"gunner","market":"snail"},"pulse":{"price":90,"gun":"pulse","class":"gunner","market":"snail"},"bronzeSword":{"price":110,"melee":"bronze-sword","class":"fighter","market":"snail"},"ironSwordSnail":{"price":75,"melee":"iron-sword","class":"fighter","market":"snail"},"steelSwordSnail":{"price":95,"melee":"steel-sword","class":"fighter","market":"snail"},
+    "summonWarden":{"price":80,"summon":"soldier","class":"summoner","market":"snail"},"summonArcher":{"price":120,"summon":"archer","class":"summoner","market":"snail"},"summonMageSnail":{"price":200,"summon":"mage","class":"summoner","market":"snail"},
+    "ranger":{"price":180,"character":"ranger","market":"bat"},"shadow":{"price":260,"character":"shadow","market":"bat"},"sonic":{"price":220,"gun":"sonic","class":"gunner","market":"bat"},"arc":{"price":350,"gun":"arc","class":"gunner","market":"bat"},"ironSword":{"price":180,"melee":"iron-sword","class":"fighter","market":"bat"},"steelSword":{"price":320,"melee":"steel-sword","class":"fighter","market":"bat"},"flameSword":{"price":500,"melee":"flame-sword","class":"fighter","market":"bat"},
+    "summonArcherBat":{"price":220,"summon":"archer","class":"summoner","market":"bat"},"summonMage":{"price":260,"summon":"mage","class":"summoner","market":"bat"},"summonKnight":{"price":420,"summon":"knight","class":"summoner","market":"bat"},
+    "tech":{"price":420,"character":"tech","market":"bat"},"vanguard":{"price":600,"character":"vanguard","market":"bat"},"phantom":{"price":850,"character":"phantom","market":"bat"},
+    "ember":{"price":480,"gun":"ember","class":"gunner","market":"bat"},"frost":{"price":650,"gun":"frost","class":"gunner","market":"bat"},"rocket":{"price":900,"gun":"rocket","class":"gunner","market":"bat"},"storm":{"price":1250,"gun":"storm","class":"gunner","market":"bat"},"nova":{"price":1700,"gun":"nova","class":"gunner","market":"bat"},
+    "weaver":{"price":1400,"character":"weaver","market":"spider"},"silkguard":{"price":1900,"character":"silkguard","market":"spider"},"webcaster":{"price":1600,"gun":"webcaster","class":"gunner","market":"spider"},"venom":{"price":2400,"gun":"venom","class":"gunner","market":"spider"},"spiderFrost":{"price":2800,"gun":"frost","class":"gunner","market":"spider"},"crystalSword":{"price":650,"melee":"crystal-sword","class":"fighter","market":"spider"},"shadowBlade":{"price":1000,"melee":"shadow-blade","class":"fighter","market":"spider"},"dragonSword":{"price":1500,"melee":"dragon-sword","class":"fighter","market":"spider"},
+    "summonMageSpider":{"price":650,"summon":"mage","class":"summoner","market":"spider"},"summonKnightSpider":{"price":750,"summon":"knight","class":"summoner","market":"spider"},"summonAssassin":{"price":900,"summon":"assassin","class":"summoner","market":"spider"},"spiderPhantom":{"price":1100,"character":"phantom","market":"spider"}
+  },
+  "characters": {
+    "runner":{"speed":0,"hp":0,"defense":0},"guard":{"speed":0,"hp":0,"defense":0.5},"scout":{"speed":35,"hp":0,"defense":0.25},"medic":{"speed":0,"hp":50,"defense":0.35},
+    "ranger":{"speed":35,"hp":50,"defense":0.45},"shadow":{"speed":60,"hp":0,"defense":0.6},"tech":{"speed":25,"hp":50,"defense":0.4},"vanguard":{"speed":0,"hp":100,"defense":0.7},
+    "phantom":{"speed":55,"hp":50,"defense":0.55},"weaver":{"speed":45,"hp":25,"defense":0.3},"silkguard":{"speed":15,"hp":100,"defense":0.55}
+  },
+  "guns": {"starter":{"damage":25},"heavy":{"damage":100},"rapid":{"damage":60},"pulse":{"damage":150},"sonic":{"damage":180},"arc":{"damage":240},"ember":{"damage":220},"frost":{"damage":260},"rocket":{"damage":500},"storm":{"damage":380},"nova":{"damage":650},"webcaster":{"damage":320},"venom":{"damage":500}},
+  "meleeWeapons": {"wood-sword":{"damage":60},"bronze-sword":{"damage":90},"iron-sword":{"damage":125},"steel-sword":{"damage":175},"flame-sword":{"damage":250},"crystal-sword":{"damage":320},"shadow-blade":{"damage":410},"dragon-sword":{"damage":520}},
+  "config": {"mapLength":5000}
+}

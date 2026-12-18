@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#73c9d5"/><stop offset=".58" stop-color="#b8e69a"/><stop offset="1" stop-color="#e3f0a5"/></linearGradient>
+    <linearGradient id="hill" x2="0" y2="1"><stop stop-color="#8bcc70"/><stop offset="1" stop-color="#559456"/></linearGradient>
+    <linearGradient id="soil" x2="0" y2="1"><stop stop-color="#526a4c"/><stop offset="1" stop-color="#344b38"/></linearGradient>
+  </defs>
+  <rect width="1600" height="900" fill="url(#sky)"/>
+  <circle cx="1280" cy="145" r="52" fill="#fff0b3" opacity=".88"/>
+  <g fill="#f5ffe1" opacity=".48"><ellipse cx="270" cy="160" rx="100" ry="23"/><ellipse cx="320" cy="145" rx="54" ry="33"/><ellipse cx="365" cy="164" rx="70" ry="20"/><ellipse cx="850" cy="245" rx="90" ry="19"/><ellipse cx="895" cy="230" rx="45" ry="29"/></g>
+  <path d="M0 545Q190 420 390 525T790 512t400-15 410 36V900H0Z" fill="#7bbb65"/>
+  <path d="M0 610Q220 500 455 585t415-3 370-12 360 32V900H0Z" fill="#559456"/>
+  <!-- Floating stone platforms from the level -->
+  <g stroke="#344b38" stroke-width="7"><path d="M105 392h280v28H105z" fill="#6e8756"/><path d="M1215 355h265v28h-265z" fill="#6e8756"/></g>
+  <path d="M98 389h294v13H98zM1208 352h279v13h-279z" fill="#91df86"/>
+  <path d="M0 650Q270 632 520 650t540-4 540 10v244H0Z" fill="url(#soil)"/>
+  <path d="M0 646Q270 628 520 646t540-4 540 10v24Q1360 663 1060 670t-540 4-520-4Z" fill="#59bd76"/>
+  <!-- Oversized meadow snail, matching the opening world's creatures -->
+  <g transform="translate(1160 500)">
+    <ellipse cx="175" cy="176" rx="196" ry="20" fill="#16271f" opacity=".28"/>
+    <path d="M22 153q-14-53 27-77 31-18 73-8 46-70 115-49 78 25 57 123-10 48-52 55H52q-29-7-30-44z" fill="#789b4d" stroke="#354b37" stroke-width="12"/>
+    <path d="M58 102q-2-68 55-91 61-25 111 12 40 30 28 75-10 38-49 38H87q-25-7-29-34z" fill="#a5a665" stroke="#596345" stroke-width="12"/>
+    <path d="M74 93q4-54 53-63 46-8 61 25 12 29-13 43-20 11-35-3-11-12-1-23" fill="none" stroke="#73794e" stroke-width="10" stroke-linecap="round"/>
+    <path d="M86 83 76 30m107 52 12-57" fill="none" stroke="#64884a" stroke-width="12" stroke-linecap="round"/>
+    <ellipse cx="74" cy="24" rx="13" ry="17" fill="#fff4d0"/><ellipse cx="197" cy="20" rx="13" ry="17" fill="#fff4d0"/>
+    <circle cx="77" cy="27" r="5" fill="#26352c"/><circle cx="200" cy="23" r="5" fill="#26352c"/>
+    <path d="M206 132q25 12 45-3" fill="none" stroke="#354b37" stroke-width="8" stroke-linecap="round"/>
+  </g>
+  <!-- Grass tufts and bright flowers along the level floor -->
+  <g stroke="#365c3d" stroke-width="6" stroke-linecap="round"><path d="m135 675 7-23 10 22m310 23 3-20 14 19m520-22 8-26 12 25m450 34 8-22 13 21"/></g>
+  <g fill="#f6bb55"><circle cx="210" cy="676" r="8"/><circle cx="224" cy="669" r="7"/><circle cx="217" cy="684" r="7"/><circle cx="920" cy="697" r="8"/><circle cx="934" cy="690" r="7"/><circle cx="927" cy="705" r="7"/></g>
+  <g fill="#f28fbd"><circle cx="580" cy="681" r="8"/><circle cx="594" cy="674" r="7"/><circle cx="587" cy="689" r="7"/><circle cx="1450" cy="705" r="8"/><circle cx="1464" cy="698" r="7"/><circle cx="1457" cy="713" r="7"/></g>
+</svg>

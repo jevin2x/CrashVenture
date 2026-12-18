@@ -1,0 +1,233 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#101522">
+  <title>2D Platformer</title>
+  <style>
+    :root { color-scheme: dark; font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; background: #101522; color: #eff5ff; }
+    body { display: block; padding: 0; }
+    .game { position: relative; width: 100vw; height: 100vh; height: 100dvh; overflow: hidden; background: #151d30; }
+    canvas { display: block; width: 100%; height: 100%; touch-action: none; }
+    .topbar { position: absolute; z-index: 2; inset: 16px auto auto 18px; pointer-events: none; }
+    .player-hud { width: 245px; padding: 12px 14px; display: grid; gap: 9px; border: 1px solid #ffffff30; border-radius: 14px; background: #101522d9; color: #fff; box-shadow: 0 5px 24px #0004; backdrop-filter: blur(8px); }
+    .bar-row { display: grid; grid-template-columns: 34px 1fr auto; align-items: center; gap: 8px; font-size: 11px; font-weight: 800; letter-spacing: .04em; }
+    .bar-row b { font-variant-numeric: tabular-nums; }
+    .bar { height: 10px; overflow: hidden; border: 1px solid #ffffff35; border-radius: 99px; background: #273344; }
+    .bar i { display: block; width: 100%; height: 100%; border-radius: inherit; background: linear-gradient(90deg,#e85c63,#ff9270); transition: width .12s; }
+    .bar.xp i { background: linear-gradient(90deg,#54c7b6,#a8e778); }
+    .coin-row { display: flex; align-items: center; gap: 7px; color: #ffe28a; font-size: 12px; font-weight: 800; }
+    .coin-icon { display: inline-grid; width: 15px; height: 15px; place-items: center; border: 2px solid #ffe28a; border-radius: 50%; color: #ffe28a; font-size: 9px; line-height: 1; }
+    .save-status { color: #a9c8b8; font-size: 10px; text-align: right; }
+    .multiplayer-status { color: #a9d8ff; font-size: 10px; text-align: right; }
+    .sound-toggle { justify-self: end; display: inline-flex; align-items: center; gap: 6px; padding: 4px 8px; border: 1px solid #ffffff35; border-radius: 8px; background: #263849; color: #f1f5fb; font: inherit; font-size: 10px; font-weight: 700; cursor: pointer; pointer-events: auto; }
+    .sound-toggle svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+    .right-panel { position: absolute; z-index: 2; top: 16px; right: 18px; width: 228px; display: grid; gap: 10px; pointer-events: none; }
+    .info-card { padding: 12px; border: 1px solid #ffffff30; border-radius: 14px; background: #101522df; color: #fff; box-shadow: 0 5px 24px #0004; backdrop-filter: blur(8px); }
+    .info-title { margin-bottom: 9px; color: #9eb4c9; font-size: 9px; font-weight: 900; letter-spacing: .14em; }
+    .stat-line { display: flex; justify-content: space-between; gap: 8px; padding: 4px 0; border-top: 1px solid #ffffff12; font-size: 10px; }
+    .stat-line span { color: #bac7d1; }
+    .stat-line b { max-width: 62%; overflow: hidden; color: #f4f6fb; text-align: right; text-overflow: ellipsis; white-space: nowrap; font-variant-numeric: tabular-nums; }
+    .stat-line.power b { color: #ffd478; }
+    .map-name { margin: 0 0 4px; overflow: hidden; color: #fff; font-size: 13px; font-weight: 900; text-overflow: ellipsis; white-space: nowrap; }
+    .map-track { position: relative; height: 12px; margin: 12px 3px 8px; border-radius: 10px; background: linear-gradient(90deg,#4aaf91,#8abf61,#d29a52,#9f6ab8); box-shadow: inset 0 1px 4px #0008; }
+    .map-stop { position: absolute; top: 3px; width: 6px; height: 6px; transform: translateX(-50%); border: 1px solid #f1f5ff99; border-radius: 50%; background: #283344; }
+    .map-stop.active { z-index: 1; width: 10px; height: 10px; top: 1px; border: 2px solid white; background: #ffd66d; box-shadow: 0 0 8px #ffe18a; }
+    .map-stop.cleared { background: #c7f2af; }
+    .map-marker { position: absolute; z-index: 2; top: -4px; left: 0%; width: 2px; height: 20px; background: white; box-shadow: 0 0 6px #fff; }
+    .map-readout { display: flex; justify-content: space-between; gap: 5px; color: #c3d0df; font-size: 9px; font-variant-numeric: tabular-nums; }
+    .shop-panel { position: absolute; z-index: 5; left: 50%; top: 50%; width: min(520px, calc(100% - 28px)); max-height: min(82vh, 720px); overflow: auto; transform: translate(-50%,-50%); padding: 18px; border: 1px solid #ffffff38; border-radius: 18px; background: #15202aef; box-shadow: 0 18px 60px #0009; }
+    .shop-panel[hidden], .shop-prompt[hidden] { display: none; }
+    .shop-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 4px; }
+    .shop-head h2 { margin: 0; font-size: 18px; }
+    .shop-close { min-width: 32px; height: 32px; padding: 0 8px; border: 1px solid #ffffff35; border-radius: 9px; background: #293744; color: white; font-size: 12px; font-weight: 800; }
+    .bank-form { display: grid; gap: 10px; }
+    .bank-form label { display: grid; gap: 5px; color: #c4d2df; font-size: 12px; }
+    .bank-form input { width: 100%; padding: 10px; border: 1px solid #ffffff35; border-radius: 9px; background: #101922; color: white; font: inherit; }
+    .bank-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .bank-actions button { padding: 10px; border: 0; border-radius: 9px; background: #e6bd62; color: #312719; font-weight: 800; }
+    .bank-actions button.secondary { background: #425568; color: white; }
+    .bank-message { min-height: 16px; margin: 0; color: #a9d8ff; font-size: 11px; }
+    .shop-balance { margin: 0 0 12px; color: #f7d873; font-size: 12px; }
+    .shop-item { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 0; border-top: 1px solid #ffffff1c; }
+    .shop-item[hidden] { display: none; }
+    .shop-item-info { display: flex; align-items: center; gap: 12px; min-width: 0; }
+    .shop-item img { width: 58px; height: 50px; object-fit: contain; padding: 4px; border-radius: 10px; background: #ffffff12; }
+    .shop-section-title { margin: 13px 0 2px; color: #f7d873; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; }
+    .shop-item strong { display: block; font-size: 13px; }
+    .shop-item small { display: block; max-width: 220px; margin-top: 3px; color: #bac7d1; font-size: 11px; line-height: 1.35; }
+    .shop-item button { flex: 0 0 auto; padding: 8px 10px; border: 0; border-radius: 9px; background: #f1ca66; color: #312719; font-weight: 800; }
+    .shop-item button:disabled { background: #42524e; color: #c3d2cc; }
+    .bank-panel { position: absolute; z-index: 6; left: 50%; top: 50%; width: min(380px, calc(100% - 28px)); transform: translate(-50%,-50%); padding: 18px; border: 1px solid #ffffff38; border-radius: 18px; background: #15202aef; box-shadow: 0 18px 60px #0009; }
+    .bank-panel[hidden] { display: none; }
+    .shop-prompt { position: absolute; z-index: 2; left: 50%; bottom: 24%; transform: translateX(-50%); padding: 7px 11px; border: 1px solid #ffffff44; border-radius: 9px; background: #111a; color: #fff; font-size: 12px; font-weight: 800; pointer-events: none; }
+    .help { position: absolute; left: 20px; bottom: 18px; max-width: calc(100% - 40px); padding: 10px 13px; border: 1px solid #ffffff20; border-radius: 12px; background: #101522c9; color: #c9d5e9; font-size: 12px; line-height: 1.5; backdrop-filter: blur(8px); pointer-events: none; }
+    .help kbd { display: inline-block; min-width: 20px; padding: 1px 5px; border: 1px solid #ffffff35; border-radius: 5px; color: #fff; text-align: center; font: inherit; font-weight: 700; }
+    .touch { position: absolute; right: 18px; bottom: 18px; display: none; gap: 7px; }
+    .touch button { min-width: 46px; height: 48px; padding: 0 8px; border: 1px solid #ffffff44; border-radius: 14px; background: #101522c9; color: white; font-size: 12px; font-weight: 800; touch-action: none; }
+    .touch button:active, .touch button.on { background: #54c7b6; color: #101522; }
+    .auth-screen { position: fixed; z-index: 20; inset: 0; display: grid; place-items: center; overflow-y: auto; padding: 24px 16px; background: linear-gradient(180deg, #0c172333 0%, #0c172377 48%, #0c1723aa 100%), url('assets/backgrounds/snail-meadow-auth.svg') center / cover no-repeat; }
+    .auth-screen[hidden] { display: none; }
+    .auth-card { width: min(420px, 100%); padding: 26px; border: 1px solid #ffffff35; border-radius: 20px; background: linear-gradient(145deg, #203344f5, #111b28f5); box-shadow: 0 22px 75px #000b; backdrop-filter: blur(14px); }
+    .auth-card h1 { margin: 0 0 5px; font-size: 24px; }
+    .auth-card p { margin: 0 0 18px; color: #bac7d1; font-size: 13px; line-height: 1.5; }
+    .auth-card label { display: block; margin: 12px 0 5px; color: #d7e2ef; font-size: 12px; font-weight: 700; }
+    .auth-card input { width: 100%; padding: 11px 12px; border: 1px solid #ffffff30; border-radius: 9px; background: #0d1621; color: #fff; font: inherit; }
+    .auth-card select { width: 100%; padding: 11px 12px; border: 1px solid #ffffff30; border-radius: 9px; background: #0d1621; color: #fff; font: inherit; }
+    .auth-field[hidden] { display: none; }
+    .auth-actions { display: grid; grid-template-columns: 1fr; gap: 9px; margin-top: 16px; }
+    .auth-actions button, .auth-logout { padding: 11px; border: 0; border-radius: 9px; background: #f1ca66; color: #312719; font-weight: 800; }
+    .auth-actions button[type=button] { background: #35495c; color: #fff; }
+    .auth-switch { margin: 16px 0 0 !important; text-align: center; }
+    .auth-switch button { border: 0; background: transparent; color: #ffd778; font: inherit; font-weight: 800; text-decoration: underline; cursor: pointer; }
+    .auth-status { min-height: 18px; margin-top: 12px !important; color: #ffd478 !important; }
+    .auth-logout { position: absolute; z-index: 3; top: 18px; right: 18px; padding: 7px 10px; pointer-events: auto; }
+    @media (pointer: coarse) { .touch { display: flex; } .help { max-width: 56%; } }
+    @media (max-width: 600px) { .right-panel { top: 154px; right: 10px; width: min(210px, calc(100vw - 20px)); gap: 7px; } .info-card { padding: 9px; } .info-title { margin-bottom: 6px; } .stat-line { padding: 3px 0; font-size: 9px; } .map-name { font-size: 11px; } }
+    @media (max-width: 600px) { .topbar { inset: 10px auto auto 10px; } .player-hud { width: 205px; padding: 9px 10px; gap: 7px; } .help { left: 10px; bottom: 10px; max-width: 34%; font-size: 10px; } .touch { right: 10px; bottom: 10px; gap: 4px; } .touch button { width: 36px; height: 44px; } }
+  </style>
+</head>
+<body>
+  <section id="authScreen" class="auth-screen" aria-label="Sign in">
+    <form id="authForm" class="auth-card">
+      <h1 id="authTitle">Welcome back</h1>
+      <p id="authDescription">Log in to continue your adventure.</p>
+      <div class="auth-field" data-register-only hidden><label for="authUsername">Username</label><input id="authUsername" type="text" autocomplete="username" minlength="3" maxlength="24" placeholder="Choose a username"></div>
+      <div class="auth-field" data-login-only><label for="authIdentifier">Username or Gmail</label><input id="authIdentifier" type="text" autocomplete="username" maxlength="254" placeholder="Username or name@gmail.com" required></div>
+      <div class="auth-field" data-register-only hidden><label for="authEmail">Gmail address</label><input id="authEmail" type="email" autocomplete="email" maxlength="254" placeholder="name@gmail.com"></div>
+      <div class="auth-field"><label for="authPassword">Password</label><input id="authPassword" type="password" autocomplete="current-password" minlength="8" maxlength="72" required></div>
+      <div class="auth-field" data-register-only hidden><label for="authPlayerClass">Choose your fighting style</label><select id="authPlayerClass"><option value="gunner">Gunner - starts with a blaster</option><option value="fighter">Fighter - starts with a stick</option><option value="summoner">Summoner - starts with three magical companions</option></select></div>
+      <div class="auth-actions"><button id="authSubmit" type="submit">Log in</button></div>
+      <p class="auth-switch"><span id="authSwitchPrompt">Don't have an account?</span> <button id="authModeToggle" type="button">Register</button></p>
+      <p id="authStatus" class="auth-status" role="status" aria-live="polite"></p>
+    </form>
+  </section>
+  <main class="game" aria-label="2D platform game">
+    <canvas id="game" aria-label="Platform game. A and D move, W jumps, S crouches, and Space shoots."></canvas>
+    <header class="topbar">
+      <div class="player-hud">
+        <div class="bar-row"><span>HP</span><div class="bar"><i id="hpFill"></i></div><b id="hpText">100/100</b></div>
+        <div class="bar-row"><span>LV <b id="level">1</b></span><div class="bar xp"><i id="xpFill"></i></div><b id="xpText">0/30</b></div>
+        <div class="coin-row"><span class="coin-icon" aria-hidden="true">C</span> COINS <b id="coins">0</b></div>
+        <div id="ammoHud" class="coin-row" hidden><span>AMMO</span><b id="ammoText">10 / 10</b></div>
+        <button id="soundToggle" class="sound-toggle" type="button" aria-label="Toggle sound effects" aria-pressed="true"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 8v4h3l4 3V5L6 8H3zM13 7a4 4 0 010 6M15 5a7 7 0 010 10"/></svg><span id="soundToggleLabel">Sound: On</span></button>
+        <div id="saveStatus" class="save-status" aria-live="polite">Autosave on</div>
+        <div id="multiplayerStatus" class="multiplayer-status" aria-live="polite">Multiplayer offline</div>
+      </div>
+    </header>
+    <button id="authLogout" class="auth-logout" type="button" hidden>Log out</button>
+    <aside class="right-panel" aria-label="Character stats and map location">
+      <section class="info-card" aria-label="Character stats">
+        <div class="info-title">PLAYER STATS</div>
+        <div class="stat-line"><span>Style</span><b id="statClass">Gunner</b></div>
+        <div class="stat-line"><span>Character</span><b id="statCharacter">Runner</b></div>
+        <div class="stat-line"><span>Move speed</span><b id="statSpeed">285</b></div>
+        <div class="stat-line"><span>Health</span><b id="statHealth">100 / 100</b></div>
+        <div class="stat-line"><span>Defense</span><b id="statDefense">0%</b></div>
+        <div class="stat-line"><span>Weapon</span><b id="statGun">Starter Blaster</b></div>
+        <div class="stat-line power"><span id="statPowerLabel">Power</span><b id="statPower">25 / shot</b></div>
+      </section>
+      <section class="info-card" aria-label="Map location">
+        <div class="info-title">WORLD MAP</div>
+        <p id="currentMapName" class="map-name">Snail Meadow</p>
+        <div class="map-track" aria-label="Progress through all maps">
+          <i class="map-marker" id="mapMarker"></i>
+          <i class="map-stop active" data-map-stop="0" style="left:5%" title="Snail Meadow"></i>
+          <i class="map-stop" data-map-stop="1" style="left:15%" title="Crab Coast"></i>
+          <i class="map-stop" data-map-stop="2" style="left:25%" title="Beetle Woods"></i>
+          <i class="map-stop" data-map-stop="3" style="left:35%" title="Bat Mountains"></i>
+          <i class="map-stop" data-map-stop="4" style="left:45%" title="Bee Meadow"></i>
+          <i class="map-stop" data-map-stop="5" style="left:55%" title="Webbed Hollow"></i>
+          <i class="map-stop" data-map-stop="6" style="left:65%" title="Moonlit Graveyard"></i>
+          <i class="map-stop" data-map-stop="7" style="left:75%" title="Mushroom Marsh"></i>
+          <i class="map-stop" data-map-stop="8" style="left:85%" title="Bone Ruins"></i>
+          <i class="map-stop" data-map-stop="9" style="left:95%" title="Ember Crags"></i>
+        </div>
+        <div class="map-readout"><span id="mapPosition">0 / 5,000</span><b id="mapNumber">Map 1 / 10</b></div>
+      </section>
+    </aside>
+    <div id="shopPrompt" class="shop-prompt" hidden>Press E to browse Snail Supply / B for Bank</div>
+    <section id="shopPanel" class="shop-panel" aria-label="Snail Supply shop" hidden>
+      <div class="shop-head"><h2 id="shopTitle">Snail Supply</h2><button id="shopClose" class="shop-close" aria-label="Close shop">X</button></div>
+      <p class="shop-balance">Your coins: <b id="shopCoins">0</b></p>
+      <h3 class="shop-section-title" data-market-section="snail">Characters</h3>
+      <div class="shop-item" data-market="snail"><div class="shop-item-info"><img src="assets/characters/guard.svg" alt="White-shirt guard"><div><strong>Trail Guard</strong><small>50% less damage from enemies.</small></div></div><button data-purchase="guard">10 coins</button></div>
+      <div class="shop-item" data-market="snail"><div class="shop-item-info"><img src="assets/characters/scout.svg" alt="Scout character"><div><strong>Quick Scout</strong><small>Faster running and 25% less damage.</small></div></div><button data-purchase="scout">25 coins</button></div>
+      <div class="shop-item" data-market="snail"><div class="shop-item-info"><img src="assets/characters/medic.svg" alt="Medic character"><div><strong>Field Medic</strong><small>Extra health and 35% less damage.</small></div></div><button data-purchase="medic">45 coins</button></div>
+      <h3 class="shop-section-title" data-market-section="snail" data-shop-class="gunner">Guns</h3>
+      <div class="shop-item" data-market="snail" data-shop-class="gunner"><div class="shop-item-info"><img src="assets/weapons/heavy-blaster.svg" alt="Heavy blaster"><div><strong>Heavy Blaster</strong><small>Powerful, slower shots.</small></div></div><button data-purchase="heavy">40 coins</button></div>
+      <div class="shop-item" data-market="snail" data-shop-class="gunner"><div class="shop-item-info"><img src="assets/weapons/rapid-blaster.svg" alt="Rapid blaster"><div><strong>Rapid Blaster</strong><small>Fast firing.</small></div></div><button data-purchase="rapid">60 coins</button></div>
+      <div class="shop-item" data-market="snail" data-shop-class="gunner"><div class="shop-item-info"><img src="assets/weapons/pulse-blaster.svg" alt="Pulse cannon"><div><strong>Pulse Cannon</strong><small>Quick reload.</small></div></div><button data-purchase="pulse">90 coins</button></div>
+        <h3 class="shop-section-title" data-market-section="snail" data-shop-class="fighter">Fighter Weapons</h3>
+      <h3 class="shop-section-title" data-market-section="snail" data-shop-class="summoner">Summoner Companions</h3>
+          <div class="shop-item" data-market="snail" data-shop-class="fighter"><div class="shop-item-info"><img src="assets/weapons/bronze-sword.svg" alt="Bronze sword"><div><strong>Bronze Sword</strong><small>A heavier blade with a harder hit.</small></div></div><button data-purchase="bronzeSword">110 coins</button></div>
+          <div class="shop-item" data-market="snail" data-shop-class="fighter"><div class="shop-item-info"><img src="assets/weapons/iron-sword.svg" alt="Iron sword"><div><strong>Iron Sword</strong><small>A balanced blade with stronger melee damage.</small></div></div><button data-purchase="ironSwordSnail">75 coins</button></div>
+          <div class="shop-item" data-market="snail" data-shop-class="fighter"><div class="shop-item-info"><img src="assets/weapons/steel-sword.svg" alt="Steel sword"><div><strong>Steel Sword</strong><small>Extra reach and a heavier hit.</small></div></div><button data-purchase="steelSwordSnail">95 coins</button></div>
+          <div class="shop-item" data-market="snail" data-shop-class="summoner"><div class="shop-item-info"><img src="assets/summons/warden.svg" alt="Warden companion"><div><strong>Rune Wardens</strong><small>Balanced close-range guards. 18 damage, 260 move speed. Skill: Rune slash.</small></div></div><button data-purchase="summonWarden">80 coins</button></div>
+          <div class="shop-item" data-market="snail" data-shop-class="summoner"><div class="shop-item-info"><img src="assets/summons/archer.svg" alt="Greenwood Archer companion"><div><strong>Greenwood Archers</strong><small>Long-range arrows. 14 damage, 245 move speed, about 1 attack/sec. Skill: Arrow shot.</small></div></div><button data-purchase="summonArcher">120 coins</button></div>
+          <div class="shop-item" data-market="snail" data-shop-class="summoner"><div class="shop-item-info"><img src="assets/summons/mage.svg" alt="Starcall Mage companion"><div><strong>Starcall Mages</strong><small>Long-range magic. 20 damage, 235 move speed, about 0.9 attacks/sec. Skill: Magic bolt.</small></div></div><button data-purchase="summonMageSnail">200 coins</button></div>
+      <h3 class="shop-section-title" data-market-section="bat" hidden>Characters</h3>
+      <div class="shop-item" data-market="bat" hidden><div class="shop-item-info"><img src="assets/characters/ranger.svg" alt="Ranger character"><div><strong>Night Ranger</strong><small>Fast, tough, and ready for the caves.</small></div></div><button data-purchase="ranger">180 coins</button></div>
+      <div class="shop-item" data-market="bat" hidden><div class="shop-item-info"><img src="assets/characters/shadow.svg" alt="Shadow character"><div><strong>Shadow Runner</strong><small>Quick movement with strong defense.</small></div></div><button data-purchase="shadow">260 coins</button></div>
+      <h3 class="shop-section-title" data-market-section="bat" data-shop-class="gunner" hidden>Bat Cave Guns</h3>
+      <div class="shop-item" data-market="bat" data-shop-class="gunner" hidden><div class="shop-item-info"><img src="assets/weapons/sonic-blaster.svg" alt="Sonic blaster"><div><strong>Sonic Blaster</strong><small>Rapid firing energy shots.</small></div></div><button data-purchase="sonic">220 coins</button></div>
+      <div class="shop-item" data-market="bat" data-shop-class="gunner" hidden><div class="shop-item-info"><img src="assets/weapons/arc-cannon.svg" alt="Arc cannon"><div><strong>Arc Cannon</strong><small>Heavy electrical blast.</small></div></div><button data-purchase="arc">350 coins</button></div>
+      <h3 class="shop-section-title" data-market-section="bat" data-shop-class="fighter" hidden>Bat Cave Blades</h3>
+      <div class="shop-item" data-market="bat" data-shop-class="fighter" hidden><div class="shop-item-info"><img src="assets/weapons/iron-sword.svg" alt="Iron sword"><div><strong>Iron Sword</strong><small>A heavy blade with stronger melee damage.</small></div></div><button data-purchase="ironSword">180 coins</button></div>
+      <div class="shop-item" data-market="bat" data-shop-class="fighter" hidden><div class="shop-item-info"><img src="assets/weapons/steel-sword.svg" alt="Steel sword"><div><strong>Steel Sword</strong><small>Longer reach and a sharp edge.</small></div></div><button data-purchase="steelSword">320 coins</button></div>
+          <div class="shop-item" data-market="bat" data-shop-class="fighter" hidden><div class="shop-item-info"><img src="assets/weapons/flame-sword.svg" alt="Flame sword"><div><strong>Flame Sword</strong><small>A blazing blade with a powerful swing.</small></div></div><button data-purchase="flameSword">500 coins</button></div>
+          <h3 class="shop-section-title" data-market-section="bat" data-shop-class="summoner" hidden>Bat Cave Companions</h3>
+          <div class="shop-item" data-market="bat" data-shop-class="summoner" hidden><div class="shop-item-info"><img src="assets/summons/archer.svg" alt="Greenwood Archer companion"><div><strong>Greenwood Archers</strong><small>Long-range arrows. 14 damage, 245 move speed, about 1 attack/sec. Skill: Arrow shot.</small></div></div><button data-purchase="summonArcherBat">220 coins</button></div>
+          <div class="shop-item" data-market="bat" data-shop-class="summoner" hidden><div class="shop-item-info"><img src="assets/summons/mage.svg" alt="Starcall Mage companion"><div><strong>Starcall Mages</strong><small>Long-range magic. 20 damage, 235 move speed, about 0.9 attacks/sec. Skill: Magic bolt.</small></div></div><button data-purchase="summonMage">260 coins</button></div>
+          <div class="shop-item" data-market="bat" data-shop-class="summoner" hidden><div class="shop-item-info"><img src="assets/summons/knight.svg" alt="Stoneward Knight companion"><div><strong>Stoneward Knights</strong><small>Heavy close-range hits. 24 damage, 220 move speed, about 1.1 attacks/sec. Skill: Heavy slash.</small></div></div><button data-purchase="summonKnight">420 coins</button></div>
+      <div class="shop-item" data-market="bat" hidden><div class="shop-item-info"><img src="assets/characters/tech.svg" alt="Tech character"><div><strong>Signal Tech</strong><small>Balanced defenses and extra health.</small></div></div><button data-purchase="tech">420 coins</button></div>
+      <div class="shop-item" data-market="bat" hidden><div class="shop-item-info"><img src="assets/characters/vanguard.svg" alt="Vanguard character"><div><strong>Iron Vanguard</strong><small>Heavy armor with strong damage resistance.</small></div></div><button data-purchase="vanguard">600 coins</button></div>
+      <div class="shop-item" data-market="bat" hidden><div class="shop-item-info"><img src="assets/characters/phantom.svg" alt="Phantom character"><div><strong>Phantom</strong><small>Extra health and fast movement.</small></div></div><button data-purchase="phantom">850 coins</button></div>
+      <div class="shop-item" data-market="bat" data-shop-class="gunner" hidden><div class="shop-item-info"><img src="assets/weapons/ember-blaster.svg" alt="Ember blaster"><div><strong>Ember Blaster</strong><small>Hot heavy rounds.</small></div></div><button data-purchase="ember">480 coins</button></div>
+      <div class="shop-item" data-market="bat" hidden><div class="shop-item-info"><img src="assets/weapons/frost-blaster.svg" alt="Frost blaster"><div><strong>Frost Blaster</strong><small>Damage: 6 per shot. Powerful cold blast.</small></div></div><button data-purchase="frost">650 coins</button></div>
+      <div class="shop-item" data-market="bat" hidden><div class="shop-item-info"><img src="assets/weapons/rocket-launcher.svg" alt="Rocket launcher"><div><strong>Rocket Launcher</strong><small>Damage: 10 per shot. Heavy, slow rockets.</small></div></div><button data-purchase="rocket">900 coins</button></div>
+      <div class="shop-item" data-market="bat" hidden><div class="shop-item-info"><img src="assets/weapons/storm-cannon.svg" alt="Storm cannon"><div><strong>Storm Cannon</strong><small>Damage: 8 per shot. Fast electric fire.</small></div></div><button data-purchase="storm">1,250 coins</button></div>
+      <div class="shop-item" data-market="bat" hidden><div class="shop-item-info"><img src="assets/weapons/nova-cannon.svg" alt="Nova cannon"><div><strong>Nova Cannon</strong><small>Damage: 12 per shot. Ultimate boss weapon.</small></div></div><button data-purchase="nova">1,700 coins</button></div>
+      <h3 class="shop-section-title" data-market-section="spider" hidden>Spider Characters</h3>
+      <div class="shop-item" data-market="spider" hidden><div class="shop-item-info"><img src="assets/characters/weaver.svg" alt="Web Weaver character"><div><strong>Web Weaver</strong><small>+45 move speed, +25 max HP, 30% damage resistance.</small></div></div><button data-purchase="weaver">1,400 coins</button></div>
+      <div class="shop-item" data-market="spider" hidden><div class="shop-item-info"><img src="assets/characters/silkguard.svg" alt="Silkguard character"><div><strong>Silkguard</strong><small>+15 move speed, +100 max HP, 55% damage resistance.</small></div></div><button data-purchase="silkguard">1,900 coins</button></div>
+      <h3 class="shop-section-title" data-market-section="spider" data-shop-class="gunner" hidden>Spider Weapons</h3>
+      <div class="shop-item" data-market="spider" data-shop-class="gunner" hidden><div class="shop-item-info"><img src="assets/weapons/webcaster.svg" alt="Web caster"><div><strong>Web Caster</strong><small>Sticky web shots.</small></div></div><button data-purchase="webcaster">1,600 coins</button></div>
+      <div class="shop-item" data-market="spider" data-shop-class="gunner" hidden><div class="shop-item-info"><img src="assets/weapons/venom-rifle.svg" alt="Venom rifle"><div><strong>Venom Rifle</strong><small>Powerful venom shots.</small></div></div><button data-purchase="venom">2,400 coins</button></div>
+      <div class="shop-item" data-market="spider" data-shop-class="gunner" hidden><div class="shop-item-info"><img src="assets/weapons/frost-blaster.svg" alt="Frost blaster"><div><strong>Frost Blaster</strong><small>Strong cold shots with a slowing effect.</small></div></div><button data-purchase="spiderFrost">2,800 coins</button></div>
+      <h3 class="shop-section-title" data-market-section="spider" data-shop-class="fighter" hidden>Webbed Hollow Blades</h3>
+      <div class="shop-item" data-market="spider" data-shop-class="fighter" hidden><div class="shop-item-info"><img src="assets/weapons/crystal-sword.svg" alt="Crystal sword"><div><strong>Crystal Sword</strong><small>A rare blade with the strongest swing.</small></div></div><button data-purchase="crystalSword">650 coins</button></div>
+      <div class="shop-item" data-market="spider" data-shop-class="fighter" hidden><div class="shop-item-info"><img src="assets/weapons/shadow-blade.svg" alt="Shadow blade"><div><strong>Shadow Blade</strong><small>A long dark blade with a devastating strike.</small></div></div><button data-purchase="shadowBlade">1,000 coins</button></div>
+          <div class="shop-item" data-market="spider" data-shop-class="fighter" hidden><div class="shop-item-info"><img src="assets/weapons/dragon-sword.svg" alt="Dragon sword"><div><strong>Dragon Sword</strong><small>The strongest sword for boss fights.</small></div></div><button data-purchase="dragonSword">1,500 coins</button></div>
+          <div class="shop-item" data-market="spider" hidden><div class="shop-item-info"><img src="assets/characters/phantom.svg" alt="Phantom character"><div><strong>Phantom</strong><small>Extra health and fast movement.</small></div></div><button data-purchase="spiderPhantom">1,100 coins</button></div>
+          <h3 class="shop-section-title" data-market-section="spider" data-shop-class="summoner" hidden>Webbed Hollow Companions</h3>
+          <div class="shop-item" data-market="spider" data-shop-class="summoner" hidden><div class="shop-item-info"><img src="assets/summons/mage.svg" alt="Starcall Mage companion"><div><strong>Starcall Mages</strong><small>Long-range magic. 20 damage, 235 move speed, about 0.9 attacks/sec. Skill: Magic bolt.</small></div></div><button data-purchase="summonMageSpider">650 coins</button></div>
+          <div class="shop-item" data-market="spider" data-shop-class="summoner" hidden><div class="shop-item-info"><img src="assets/summons/knight.svg" alt="Stoneward Knight companion"><div><strong>Stoneward Knights</strong><small>Heavy close-range hits. 24 damage, 220 move speed, about 1.1 attacks/sec. Skill: Heavy slash.</small></div></div><button data-purchase="summonKnightSpider">750 coins</button></div>
+          <div class="shop-item" data-market="spider" data-shop-class="summoner" hidden><div class="shop-item-info"><img src="assets/summons/assassin.svg" alt="Gloamblade Assassin companion"><div><strong>Gloamblades</strong><small>Very fast movement. 18 damage, 320 move speed, about 1.8 attacks/sec. Skill: Quick strike.</small></div></div><button data-purchase="summonAssassin">900 coins</button></div>
+    </section>
+    <section id="bankPanel" class="bank-panel" aria-label="Shop bank" hidden>
+      <div class="shop-head"><h2>Shop Bank</h2><button id="bankClose" class="shop-close" type="button" aria-label="Close bank">X</button></div>
+      <p class="shop-balance">Wallet: <b id="bankWallet">0</b> coins</p>
+      <p class="shop-balance">Bank: <b id="bankBalance">0</b> coins</p>
+      <div class="bank-form">
+        <label for="bankAmount">Amount to transfer<input id="bankAmount" type="number" min="1" step="1" inputmode="numeric" placeholder="Enter coin amount"></label>
+        <div class="bank-actions"><button id="bankDeposit" type="button">Deposit</button><button id="bankWithdraw" class="secondary" type="button">Withdraw</button><button id="bankDepositAll" type="button">Deposit all</button><button id="bankWithdrawAll" class="secondary" type="button">Withdraw all</button></div>
+        <p id="bankMessage" class="bank-message" aria-live="polite"></p>
+      </div>
+    </section>
+    <div class="help"><kbd>A</kbd> <kbd>D</kbd> move - double-tap to run - <kbd>W</kbd> jump / climb - <kbd>S</kbd> crouch / climb down - <kbd>SPACE</kbd> attack - <kbd>E</kbd> shop</div>
+    <div class="touch" aria-label="Touch controls"><button data-key="a" aria-label="Move left">LEFT</button><button data-key="s" aria-label="Crouch">DOWN</button><button data-key="w" aria-label="Jump">JUMP</button><button data-key="d" aria-label="Move right">RIGHT</button><button data-key="f" aria-label="Attack or shoot">ATK</button><button data-key="e" aria-label="Shop">SHOP</button><button data-key="b" aria-label="Bank">BANK</button></div>
+  </main>
+  <script src="js/enemy-data.js"></script>
+  <script src="js/map-data.js"></script>
+  <script src="js/shop-data.js"></script>
+  <script src="js/api-config.js"></script>
+  <script src="js/multiplayer.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>
+

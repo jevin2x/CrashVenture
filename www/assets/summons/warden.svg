@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 100">
+  <defs><linearGradient id="robe" x2="0" y2="1"><stop stop-color="#6f9a8e"/><stop offset="1" stop-color="#355c56"/></linearGradient></defs>
+  <ellipse cx="58" cy="91" rx="34" ry="5" fill="#1b2926" opacity=".3"/>
+  <path d="m34 86 8-30 17-9 19 9 8 30-12 5H46Z" fill="url(#robe)" stroke="#2d4b45" stroke-width="3"/>
+  <path d="m45 59 14 9 14-9-5 29H50Z" fill="#d4c18b"/>
+  <circle cx="59" cy="35" r="16" fill="#e3c49a" stroke="#74553d" stroke-width="3"/>
+  <path d="M42 33 46 16 58 9 73 16 77 33 67 27 58 31 49 27Z" fill="#54766c" stroke="#2d4b45" stroke-width="3"/>
+  <path d="M50 38h4m12 0h4" stroke="#2d3430" stroke-width="3" stroke-linecap="round"/>
+  <path d="M87 83V35" stroke="#8c6842" stroke-width="5" stroke-linecap="round"/>
+  <path d="m87 29 8 7-8 7-8-7Z" fill="#e7d48e" stroke="#8e7648" stroke-width="2"/>
+  <circle cx="87" cy="36" r="13" fill="#bde5cd" opacity=".3"/>
+  <path d="M49 62 59 69 69 62" fill="none" stroke="#f1e1aa" stroke-width="3"/>
+</svg>
